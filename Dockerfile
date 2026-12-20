@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BUN_VERSION=1.4.4
+ARG BUN_VERSION=1.5.0
 
 FROM oven/bun:${BUN_VERSION} AS base
 WORKDIR /app
@@ -24,6 +24,9 @@ WORKDIR /workspaces/habbo-clone
 CMD ["sleep", "infinity"]
 
 FROM oven/bun:${BUN_VERSION}-slim AS production
+RUN apt-get update \
+  && apt-get upgrade -y \
+  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000 \
